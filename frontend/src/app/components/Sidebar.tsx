@@ -1,14 +1,21 @@
 import { Link, useLocation } from "react-router";
 import { LayoutDashboard, BarChart3, Settings } from "lucide-react";
+import { useState } from "react";
 import { cn } from "./ui/utils";
 
 export function Sidebar() {
   const location = useLocation();
+  const [hoveredDisabled, setHoveredDisabled] = useState<string | null>(null);
 
   const menuItems = [
-    { icon: LayoutDashboard, label: "ダッシュボード", path: "/dashboard" },
-    { icon: BarChart3, label: "分析", path: "/analytics" },
-    { icon: Settings, label: "設定", path: "/settings" },
+    {
+      icon: LayoutDashboard,
+      label: "ダッシュボード",
+      path: "/dashboard",
+      disabled: false,
+    },
+    { icon: BarChart3, label: "分析", path: "/analytics", disabled: true },
+    { icon: Settings, label: "設定", path: "/settings", disabled: true },
   ];
 
   return (
@@ -20,6 +27,35 @@ export function Sidebar() {
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = location.pathname === item.path;
+
+          if (item.disabled) {
+            return (
+              <div
+                key={item.path}
+                className="relative"
+                onMouseEnter={() => setHoveredDisabled(item.path)}
+                onMouseLeave={() => setHoveredDisabled(null)}
+              >
+                <div
+                  className={cn(
+                    "mb-1 flex cursor-not-allowed items-center gap-3 rounded-lg px-4 py-3 opacity-50",
+                    "text-gray-400",
+                  )}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span>{item.label}</span>
+                </div>
+                {hoveredDisabled === item.path && (
+                  <div className="absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2">
+                    <div className="whitespace-nowrap rounded-md bg-gray-900 px-3 py-2 text-xs text-white shadow-lg">
+                      ダミーのメニュー項目です
+                      <div className="absolute right-full top-1/2 h-0 w-0 -translate-y-1/2 border-b-4 border-r-4 border-t-4 border-b-transparent border-r-gray-900 border-t-transparent" />
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          }
 
           return (
             <Link

@@ -26,10 +26,10 @@ export function Login() {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-xl shadow-lg p-8">
           <h1 className="text-2xl font-bold text-gray-900 mb-2 text-center">
-            管理者ログイン
+            ログイン（Demo）
           </h1>
           <p className="text-sm text-gray-600 mb-8 text-center">
-            ダッシュボードにアクセスするには認証情報を入力してください
+            デモサイトのログイン画面です
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-6">

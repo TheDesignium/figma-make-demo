@@ -11,7 +11,7 @@ export function Dashboard() {
 
       <main className="ml-64 pt-16">
         <div className="p-8">
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <div className="grid grid-cols-2 gap-6">
             <ChartCard title="ユーザーアクセス" data={userAccessData} />
             <ChartCard title="ユーザー登録数" data={userSignupData} />
           </div>

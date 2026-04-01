@@ -40,3 +40,8 @@ Figma Make の場合は、通常のデザイン参照よりも生成済みコー
 - `yarn dev`: 開発サーバーを起動して、画面を確認しながら実装を調整します。
 - `yarn build`: TypeScript のチェックと本番用ビルドを実行し、成果物を確認します。
 - `yarn preview`: ビルド済みの成果物をローカルでプレビューします。
+
+## 参考リンク
+
+- [GitHub Repository: TheDesignium/figma-make-demo](https://github.com/TheDesignium/figma-make-demo)
+- [Demo Site](https://class-middle-60541409.figma.site/)
